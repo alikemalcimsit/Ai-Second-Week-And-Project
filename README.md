@@ -97,7 +97,7 @@ Ancak LLM:
 Bu yüzden Agent, tool'ları bir yürütme ortamında (runtime) çağırır ve sonuçları LLM'e geri besler.
 
 Tool çağırma akışı (basit)
-text
+```text
 Kullanıcı: "İstanbul'da hava kaç derece?"
          ↓
     [Agent/LLM]
@@ -110,6 +110,7 @@ Kullanıcı: "İstanbul'da hava kaç derece?"
          ↓
     LLM: "İstanbul'da şu an 18°C"
          ↓
+```
 Kullanıcıya yanıt
 Özet tablosu
 Özellik	LLM	Tool
@@ -121,6 +122,15 @@ Dış dünya erişimi	❌	✅
 
 
 ## 4. AGENT TANIMI (BURASI İLK "WOW" NOKTASI)
+
+> 🖼️ **Görsel Açıklaması:** Bu görselde Agent'ın bir "Reasoning Engine" (Muhakeme Motoru) olarak nasıl konumlandığı ve dış araçları (Toolkit) nasıl kullandığı gösterilmektedir.
+
+![Agent ve Toolkit Mimarisi](img/Ekran%20Resmi%202026-04-14%2012.23.44.png)
+
+> 🖼️ **Görsel Açıklaması:** Geleneksel "Chain" (Zincir) yapısı geliştiricinin belirlediği sabit bir akışta ilerlerken, "Agent" yapısında kontrol akışını LLM'in kendisi belirler.
+
+![Chain vs Agent Karşılaştırması](img/Ekran%20Resmi%202026-04-14%2012.23.56.png)
+
 Agent nedir?
 Agent = LLM + Tools + Decision Loop
 
@@ -144,7 +154,7 @@ Bu formül, bir Agent'ın üç temel bileşenini özetler. Ancak bu bileşenleri
 Agent'ın üç temel yeteneği
 Her Agent, şu üç yeteneği ardışık ve döngüsel olarak kullanır:
 
-text
+```text
 ┌─────────────────────────────────────────┐
 │                                         │
 │   👁️ PERCEPTION  →  🧠 REASONING  →  🎯 ACTION   │
@@ -154,6 +164,7 @@ text
 │         └─────────── DÖNGÜ ─────────────┘
 │                                         │
 └─────────────────────────────────────────┘
+```
 Yetenek	Ne işe yarar?	Agent ne yapar?
 Perception (Algı)	Ortamı anlamak	Kullanıcı girdisini, tool sonuçlarını, hata mesajlarını okur
 Reasoning (Muhakeme)	Ne yapacağına karar vermek	Hangi tool'u kullanacağını, hangi sırayla çağıracağını planlar
@@ -168,7 +179,7 @@ Elleriyle hareket eder → eylem gerçekleştirir	Action → tool'u çalıştır
 💡 Agent = LLM'e bir beden ve irade vermek
 
 Agent döngüsü adım adım
-text
+```text
 1. 👁️ PERCEPTION
    "Kullanıcı ne dedi?"
    "Tool'dan ne geldi?"
@@ -183,6 +194,7 @@ text
    Tool'u çalıştır → sonuç al
               ↓
     (TEKRAR 1. adıma dön)
+```
 Basit örnek: "Hava durumu öğren"
 Adım	İnsan	Agent
 Perception	"Hava nasıl?" sorusunu duyar	Kullanıcı mesajını okur: "İstanbul'da hava kaç derece?"
@@ -210,7 +222,7 @@ Durum	Sadece LLM	Agent (LLM + Tools + Loop)
 "Dosyadaki sayıları topla"	"Dosyayı göremez, yapamam"	Algı → read_file tool → calculator tool → sonuç
 "Google'da 'AI agent' ara"	Link uydurur (halüsinasyon)	Algı → search tool → gerçek linkleri getir
 Özet
-text
+```text
 ┌─────────────────────────────────────────────────┐
 │                                                 │
 │          🤖 AGENT = LLM + TOOLS + LOOP          │
@@ -220,6 +232,7 @@ text
 │   "Neler oluyor?"   "Ne yapmalı?"   "YAP!"      │
 │                                                 │
 └─────────────────────────────────────────────────┘
+```
 Agent = LLM'e gözler, beyin ve eller vermek
 Pasif bilgi → Aktif aksiyon
 Sohbet robotu → Otonom işçi
@@ -228,7 +241,7 @@ Sohbet robotu → Otonom işçi
 Mimarinin özü
 Bir Agent sistemi, tıpkı bir insan vücudu gibi üç temel katmandan oluşur. Her katmanın net bir sorumluluğu vardır ve hepsi birlikte çalışarak "akıllı" davranışı oluşturur.
 
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │                     🤖 AGENT SİSTEMİ                        │
@@ -244,6 +257,7 @@ text
 │   └─────────────────────────────────────────────────────┘   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
+```
 Katman 1: LLM (🧠 BEYİN)
 Ne işe yarar?
 Düşünmek, anlamak, karar vermek, plan yapmak.
@@ -263,8 +277,9 @@ Strateji geliştirir
 Tek başına yetersizdir çünkü:
 Beyin vücutsuz düşünebilir ama hareket edemez.
 
-python
+```python
 # Beyin ne yapar?
+```
 response = llm.generate(
     "Kullanıcı hava durumu sordu. Hangi tool'u kullanmalıyım?"
 )
@@ -288,8 +303,9 @@ Web'de arar
 Tek başına yetersizdir çünkü:
 Eller ne yapacaklarını bilmez, beyin olmadan rastgele hareket eder.
 
-python
+```python
 # Eller ne yapar?
+```
 def get_weather(city):
     return api_call(f"weather/{city}")  # Gerçek API çağrısı
 Katman 3: Prompt (⚡ SİNİR SİSTEMİ)
@@ -308,8 +324,9 @@ Hata durumunda ne yapılacağını tanımlar
 
 🔑 KRİTİK: Prompt = Sistem davranışı
 
-python
+```python
 # Sinir sistemi (system prompt)
+```
 SYSTEM_PROMPT = """
 Sen bir asistansın. Şu tool'ları kullanabilirsin:
 - get_weather(city): Hava durumu için
@@ -321,7 +338,7 @@ Kurallar:
 3. Tool hata verirse kullanıcıya söyle
 """
 Üç katman nasıl birlikte çalışır?
-text
+```text
 Kullanıcı: "İstanbul'da hava kaç derece?"
 
                     ↓
@@ -353,6 +370,7 @@ Kullanıcı: "İstanbul'da hava kaç derece?"
     └───────────────────────────────────────┘
                     ↓
     Kullanıcı: "İstanbul'da 18 derece"
+```
 Katmanlar olmadan ne olur?
 Eksik katman	Sonuç
 Sadece LLM (beyin)	Düşünür ama harekete geçemez → felçli dahi
@@ -368,7 +386,7 @@ Sadece Prompt (sinir sistemi)	Talimatlar var ama uygulayacak beyin/eller yok →
 En kritik cümle
 Prompt olmadan LLM kaostur, tools olmadan LLM işe yaramaz, LLM olmadan hiçbir şey olmaz.
 
-text
+```text
 🖥️ MİMARİ ÖZETİ:
 
 ┌─────────────┐
@@ -386,9 +404,15 @@ text
 │   (eller)   │
 └─────────────┘
 💡 Bu üç katmanı doğru kur → Agent çalışır
+```
 Birini eksik veya hatalı kur → Agent çalışmaz
 
 ## 6. AGENT LOOP (ASIL KIRILMA NOKTASI)
+
+> 🖼️ **Görsel Açıklaması:** Agent Loop'un temel kalbi: Soru (Query) gelir, LLM düşünür (Thought), eyleme karar verir (Action/Tool), aracı çalıştırıp sonucu gözlemler (Observation) ve yetecek veriyi toplayana kadar bu döngü (Loop) sürer.
+
+![Agent Döngüsü (Reasoning Engine)](img/Ekran%20Resmi%202026-04-14%2012.24.55.png)
+
 
 > Kaynak (özellikle Video 24, 20-41 aralığı): "Introduction to The Core Architecture of AI Agents: A Deep Dive" akış görselleri.
 
@@ -415,7 +439,7 @@ Agent tek sefer değil, döngüsel sistemdir.
 Agent Loop'un temel yapısı
 Her Agent, şu 4 aşamayı defalarca tekrarlar:
 
-text
+```text
 ┌─────────────────────────────────────────────────────────┐
 │                                                         │
 │   👤 USER INPUT                                         │
@@ -436,6 +460,7 @@ text
 │   ✅ FINAL ANSWER                                        │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
+```
 Adım adım bir örnek: Hava durumu + Trafik
 Kullanıcı: "İstanbul'da hava nasıl? Yağmur varsa trafik yoğun mu olur?"
 
@@ -456,8 +481,9 @@ Aşama	Ne oluyor?
 💭 Thought 3	"Hava yağmurlu (14°C), trafik yoğunluğu ağır (25dk gecikme)"
 ✅ Final Answer	"İstanbul'da hava yağmurlu ve 14°C. Yağmur nedeniyle trafik yoğunluğu ağır seviyede, yaklaşık 25 dakika gecikme bekleniyor."
 Gördün mü? Ajan bir kerede bitmedi!
-text
+```text
 Tur 1:  Thought → Action → Observation → Decision (devam)
+```
 Tur 2:  Thought → Action → Observation → Decision (devam)
 Tur 3:  Thought → Final Answer (bitir)
 Her turda karar değişebilir, yeni tool'lar çağrılabilir, hata olursa farklı yol denenebilir.
@@ -499,8 +525,9 @@ Hata olursa ölür	Hata olursa düzeltmeyi dener
 Araç çağrısı sırası sabit	Sıra dinamik, gözleme göre değişir
 "Ne yapacağını bilmez"	"Şu ana kadar ne yaptım, şimdi ne yapmalıyım?" diye bilgi tutar
 Özet: Agent Loop'un ruhu
-text
+```text
 Tek seferlik sorgu → ❌ Makine gibi
+```
 Döngü → ✅ Canlı gibi
 
 Her turda:
@@ -511,7 +538,7 @@ Her turda:
 LLM sadece bu döngünün içindeki "beyin"dir.
 
 Görsel özet (akılda kalıcı)
-text
+```text
       ┌────────────────────────┐
       │                        │
       │    💭 THOUGHT          │
@@ -526,9 +553,15 @@ text
               │ (tekrar veya bitir)
               ↓
          ✅ FINAL ANSWER
+```
 
 
 ## 7. REACT FRAMEWORK (TEORİ TEMELİ)
+
+> 🖼️ **Görsel Açıklaması:** hwchase17/react isimli meşhur prompt template. ReAct (Reason + Act) şemasının LLM'e sistem promptu olarak nasıl verildiğini (Thought, Action, Observation sıralaması) gösterir.
+
+![ReAct Prompt Yapısı](img/Ekran%20Resmi%202026-04-14%2012.25.02.png)
+
 
 > Kaynak (Video 20-41): ReAct Agent architecture görseli ve LangSmith üzerindeki hwchase17/react PromptTemplate ekranı.
 
@@ -548,7 +581,7 @@ ReAct ile	LLM'e adım adım düşünme ve aksiyon alma yapısı öğretilir	Agen
 ReAct'in üç temel bileşeni
 ReAct, her turda LLM'e şu üç şeyi üretmesini söyler:
 
-text
+```text
 ┌─────────────────────────────────────────────┐
 │                                             │
 │   💭 THOUGHT  →  "Ne yapmalıyım?"          │
@@ -558,6 +591,7 @@ text
 │   (ve bu döngü tekrar eder)                │
 │                                             │
 └─────────────────────────────────────────────┘
+```
 Bileşen	Anlamı	Örnek
 Thought (Düşünce)	Şu an ne yapmam gerektiğine dair muhakeme	"Kullanıcı hava durumu sordu, o yüzden weather API'yi çağırmalıyım"
 Action (Eylem)	Hangi tool'u hangi parametreyle çalıştıracağım	get_weather(city="İstanbul")
@@ -565,8 +599,9 @@ Observation (Gözlem)	Tool'dan dönen sonuç (ham veri)	{"temp": 18, "condition"
 ReAct formatı (nasıl görünür?)
 Bir Agent'ın iç düşünce akışı şöyle görünür:
 
-text
+```text
 Thought: Kullanıcı İstanbul'da hava durumunu sordu. Hava durumu bilgisi için weather tool'unu kullanmalıyım.
+```
 Action: get_weather(city="İstanbul")
 Observation: {"temp": 18, "condition": "rain", "humidity": 85}
 
@@ -592,9 +627,10 @@ LLM düşünür → eylem alır → sonucu gözlemler → tekrar düşünür
 
 Düşünce ve eylem iç içedir
 
-text
+```text
 Chain-of-Thought:      Thought → Thought → Thought → Answer
 
+```
 ReAct:                 Thought → Action → Observation → Thought → Action → ... → Answer
 Gerçek örnek: "Ali'nin yaşı kaç?"
 Agent'ın elinde şu tool'lar var:
@@ -605,8 +641,9 @@ calculate(expr): Matematik yap
 
 ReAct döngüsü:
 
-text
+```text
 Thought: Ali'nin yaşını bilmiyorum. Önce web'de aramalıyım.
+```
 Action: search("Ali'nin yaşı")
 Observation: "Ali 1995 yılında doğdu"
 
@@ -629,7 +666,7 @@ Karmaşık soru	LLM tek seferde cevap üretmeye çalışır → genelde başarı
 Tool hata verdi	"Bir hata oluştu" der ve durur	Observation hatayı görür, Thought "token yenilemem gerek" diyerek düzelir
 Çok adımlı iş	Sırayı şaşırır	Her Thought bir önceki Observation'a dayanır
 ReAct'in özeti
-text
+```text
 ┌────────────────────────────────────────────────────────┐
 │                                                        │
 │   REACT = REASON + ACT                                │
@@ -652,6 +689,7 @@ text
 │   🔑 Agent'ların standardı haline geldi               │
 │                                                        │
 └────────────────────────────────────────────────────────┘
+```
 Neden ReAct önemli?
 Teorik temel: Agent davranışını formel bir çerçeveye oturttu
 
@@ -665,6 +703,11 @@ Herkes kullanıyor: LangChain, AutoGPT, babyAGI hepsi ReAct tabanlı
 Her Agent arkasında bir ReAct döngüsü taşır.
 
 ## 8. TOOL CALLING vs FUNCTION CALLING (MODERN DÜNYA)
+
+> 🖼️ **Görsel Açıklaması:** Tool Calling sürecinde, modelin ürettiği düz metin (format string) bir parser yardımıyla parse edilirken standartlaşmanın (JSON vb.) ve function calling'in hayatı nasıl kolaylaştırdığı gösteriliyor.
+
+![Tool Format Parsing](img/Ekran%20Resmi%202026-04-14%2012.27.31.png)
+
 İkisi aynı şey değil
 Çoğu insan "tool calling" ve "function calling"i karıştırır. Aynı değiller.
 
@@ -680,10 +723,11 @@ Tool calling, bir LLM'in herhangi bir dış aracı kullanması gerektiğini beli
 
 Nasıl çalışır (basit hali):
 
-text
+```text
 LLM çıktısı:
 "ACTION: get_weather(city='İstanbul')"
 
+```
 Sistem bunu parser ile okur
 → Tool'u bul
 → Parametreyi ayıkla
@@ -698,15 +742,16 @@ Sorunları:
 
 ❌ Büyük sistemlerde kırılgan
 
-python
+```python
 # Tool calling (serbest format)
+```
 llm_output = "ACTION: calculate(5 + 3)"  # string içinde, kolayca bozulabilir
 Function Calling (production versiyonu)
 Function calling, LLM'in doğrudan JSON formatında yapılandırılmış çıktı ürettiği modern yöntemdir.
 
 Nasıl çalışır:
 
-json
+```json
 // LLM'in ürettiği çıktı (JSON)
 {
   "name": "get_weather",
@@ -715,6 +760,7 @@ json
     "unit": "celsius"
   }
 }
+```
 Özellikleri:
 
 ✅ JSON şeması zorunlu
@@ -738,8 +784,9 @@ Production ready	❌ Hayır	✅ Evet
 Örnek	"ACTION: get_weather Istanbul"	{"name":"get_weather","args":{"city":"Istanbul"}}
 Örnek: Aynı iş, iki farklı yaklaşım
 Tool Calling (eski/yamuk)
-text
+```text
 LLM çıktısı:
+```
 Thought: Hava durumunu öğrenmeliyim
 Action: get_weather Istanbul
 Observation: ??? 
@@ -751,8 +798,9 @@ Sistem yapması gereken:
 4. Çalıştır
 5. Hata? Çökmüş olabilir
 Function Calling (modern/sağlam)
-python
+```python
 # Önce sisteme tool'ları TANITIYORSUN
+```
 tools = [
     {
         "type": "function",
@@ -806,16 +854,17 @@ Açık kaynak modeller	🟡 Tool calling var, function calling zayıf
 OpenAI function calling'i popülerleştirdi, sonra herkes takip etti.
 
 Pratikte ne kullanmalısın?
-text
+```text
 Eğer production sistemi yazıyorsan:
 → FUNCTION CALLING kullan
 → JSON schema, tip güvenliği, validation
 
+```
 Eğer prototip / hackathon / kişisel proje:
 → TOOL CALLING yeterli olabilir
 → Ama production'a taşıyacaksan mutlaka function calling'e geç
 Özet (akılda kalıcı)
-text
+```text
 ┌─────────────────────────────────────────────────────┐
 │                                                     │
 │   TOOL CALLING        vs        FUNCTION CALLING   │
@@ -832,6 +881,7 @@ text
 │                                                     │
 └─────────────────────────────────────────────────────┘
 🔥 Function calling = tool calling'in production versiyonu
+```
 Birini seçmek zorundaysan → function calling
 
 Son cümle
@@ -854,7 +904,7 @@ Observation sadece ne olduğunu söylemez.
 "Şimdi ne yapacağımı" da belirler.
 
 Observation üç şeydir
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │   OBSERVATION =                                             │
@@ -864,6 +914,7 @@ text
 │   3. ⚡ TRIGGER  → Bir sonraki aksiyonun ne olacağı        │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
+```
 Seviye	Observation'ı görme şekli	Sonuç
 Junior	"Tool'dan gelen veri"	Pasif, sadece okur
 Mid	"LLM'e geri beslenen bilgi"	Arada karar değiştirebilir
@@ -873,13 +924,15 @@ Kullanıcı: "İstanbul'da ne yapmalıyım?"
 
 Agent'ın ilk planı:
 
-text
+```text
 1. Hava durumunu öğren
 2. Mekan öner (hava güzelse açık hava, yağmurluysa kapalı)
+```
 Tur 1:
 
-text
+```text
 Thought: Önce hava durumunu öğrenmeliyim
+```
 Action: get_weather("İstanbul")
 Observation: {"condition": "rain", "temp": 14}
 Bu observation ne söylüyor?
@@ -890,8 +943,9 @@ Sadece "yağmur var" değil
 
 Tur 2:
 
-text
+```text
 Thought: Yağmur yağıyor. O zaman kapalı mekan önermeliyim.
+```
 Action: suggest_indoor_places("İstanbul")
 Observation: ["Sinema", "AVM", "Müze", "Kafe"]
 
@@ -915,7 +969,7 @@ Her turda scratchpad'e yeni Thought, Action, Observation eklenir.
 LLM her yeni turda tüm scratchpad'i görür.
 
 Scratchpad içinde ne var?
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    SCRATCHPAD                               │
 ├─────────────────────────────────────────────────────────────┤
@@ -939,6 +993,7 @@ text
 │     • Tur 2: Observation: ["Sinema", "Müze"]               │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
+```
 Scratchpad neden kritik?
 Scratchpad olmadan:
 
@@ -963,7 +1018,7 @@ Observation'lar birikir ve karar kalitesi artar
 Sistemin tamamı: Prompt + Tool Descriptions + Scratchpad
 Bir Agent'ın her turda LLM'e gönderdiği şey aslında şudur:
 
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                    SYSTEM PROMPT                            │
 │  (sabit - her turda gider)                                 │
@@ -996,13 +1051,15 @@ text
 │  [Tur 3] (şimdiki)                                         │
 │  Thought: Artık cevap verebilirim...                       │
 └─────────────────────────────────────────────────────────────┘
+```
 Observation'ın scratchpad içindeki rolü
 Her Observation, scratchpad'e yeni bir satır olarak eklenir.
 Bu satır, sonraki Thought'ları doğrudan etkiler.
 
-python
+```python
 # Scratchpad içindeki observation örnekleri ve tetikledikleri
 
+```
 Observation: {"error": "API key expired"}
 → Sonraki Thought: "Token süresi dolmuş, önce refresh_token çağırmalıyım"
 
@@ -1022,9 +1079,10 @@ Kısmi observation'larla çalışmak	Eksik veri geldiğinde bile bir sonraki aks
 Observation zinciri kurmak	Observation A → Action B → Observation C → Action D planını kurabilmek
 Scratchpad temizliği	Gereksiz observation'ları context'ten atmak (token limiti için)
 Gerçek örnek: Hata observation'ı
-text
+```text
 Scratchpad:
 
+```
 Thought: Kullanıcının bakiyesini sorgulamalıyım
 Action: get_balance("12345")
 Observation: {"error": "authentication_failed", "message": "Token expired"}
@@ -1043,7 +1101,7 @@ Final Answer: Bakiyeniz 5.000 TL
 Senior Agent: Hata observation'ını tanır, düzeltici aksiyon alır, devam eder.
 
 Özet: Observation'ın gücü
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │   OBSERVATION = FEEDBACK                                    │
@@ -1064,10 +1122,18 @@ text
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 🔥 Senior bilir: Observation sadece veri değildir.
+```
 Bir sonraki aksiyonun belirleyicisidir.
 Ve scratchpad olmadan observation anlamsızdır.
 
 ## 10. LANGCHAIN NE YAPAR?
+
+> 🖼️ **Görsel Açıklaması:** LangChain'in sağladığı soyutlama katmanları (Layer 0, Layer 1, Layer 2). En temelde "create_agent" gibi en üst seviye fonksiyonlardan, en alt seviyedeki raw ReAct prompt string'ine kadar inen hiyerarşiyi gösterir.
+
+![LangChain Soyutlama Katmanları](img/Ekran%20Resmi%202026-04-14%2013.22.00.png)
+
+![LangChain Katman Detayları](img/Ekran%20Resmi%202026-04-14%2013.22.03.png)
+
 
 > Kaynak (Video 20-41): Layer 0 -> Layer 1 -> Layer 2 soyutlama şeması.
 > Layer 0: create_agent soyutlaması
@@ -1080,7 +1146,7 @@ LangChain nedir? (Tek cümle)
 LangChain, Agent sistemlerini sıfırdan yazmana gerek kalmadan çalıştırmanı sağlayan bir orchestration katmanıdır.
 
 Ne yapar? (Üç temel iş)
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │                    LANGCHAIN                                │
@@ -1100,10 +1166,12 @@ text
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 1. 🔁 Loop'u senin yerine kurar
+```
 Sen olmadan LangChain:
 
-python
+```python
 # Bunları KENDİN yazmak zorundasın
+```
 scratchpad = []
 max_iterations = 10
 
@@ -1130,9 +1198,10 @@ while len(scratchpad) < max_iterations:
 final = parse_final(scratchpad)
 LangChain ile:
 
-python
+```python
 from langchain.agents import create_react_agent, AgentExecutor
 
+```
 # Agent'ı kur (loop, parsing, routing HAZIR)
 agent = create_react_agent(llm, tools, prompt)
 
@@ -1154,8 +1223,9 @@ Scratchpad yönetimi	Her turda geçmiş adımları prompt'a ekler
 Output parsing	LLM'den gelen çıktıyı Thought/Action/Observation diye ayırır
 Senin yazmandan kurtardığı şey:
 
-python
+```python
 # LangChain olmadan (elle yapman gereken)
+```
 prompt = f"""
 System: Sen bir asistansın. Şu tool'ları kullan: {tool_descriptions}
 
@@ -1176,7 +1246,7 @@ LangChain, LLM'in çağırmak istediği tool'u bulur ve çalıştırır.
 
 Routing süreci:
 
-text
+```text
 LLM çıktısı: "Action: get_weather('İstanbul')"
                     ↓
            LangChain Parser
@@ -1193,10 +1263,12 @@ LLM çıktısı: "Action: get_weather('İstanbul')"
     Observation = {"temp": 18}
                     ↓
          Scratchpad'e ekle
+```
 Senin yazmandan kurtardığı şey:
 
-python
+```python
 # LangChain olmadan (elle yapman gereken)
+```
 TOOL_REGISTRY = {
     "get_weather": get_weather_function,
     "search": search_function,
@@ -1213,7 +1285,7 @@ def route_tool(tool_name, tool_input):
 # LangChain ile
 # Sadece tools listesini ver, routing otomatik
 LangChain mimarisi (basit)
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │   KULLANICI                                                 │
@@ -1246,6 +1318,7 @@ text
 │   (tekrar PROMPT TEMPLATE'e - scratchpad güncellendi)      │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
+```
 LangChain olmadan vs LangChain ile
 İhtiyacın olan şey	LangChain olmadan	LangChain ile
 Agent loop	Kendin while döngüsü yazarsın	AgentExecutor hazır
@@ -1262,8 +1335,9 @@ LangChain, Agent'ı SİHİRLİ yapmaz.
 LangChain sadece altyapıyı kurar.
 Agent'ın akıllı olması, hala LLM'e ve prompt'un kalitesine bağlıdır.
 
-text
+```text
 LangChain = Araba şasisi + direksiyon + pedal
+```
 LLM + Prompt = Motor
 
 İyi şasi + kötü motor = yavaş araba
@@ -1277,7 +1351,7 @@ Production karmaşık Agent	🟡 DÜŞÜN (LangChain overhead ekler, bazen kendi
 Sadece function calling lazım	❌ GEREK YOK (direkt OpenAI API yeter)
 Öğrenmek / eğitim	✅ KULLAN (konseptleri gösterir)
 Özet (akılda kalıcı)
-text
+```text
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
 │   LANGCHAIN = AGENT RUNTIME ENGINE                         │
@@ -1299,6 +1373,7 @@ text
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 🔥 LangChain = Agent'ların işletim sistemi
+```
 Sıfırdan yazmak yerine, hazır motoru kullanırsın.
 
 ## 📚 Görsel Kaynak Haritası (Eden Marco, Video 20-41)
@@ -1479,14 +1554,15 @@ kuralları belirler
 tool kullanım şartlarını tanımlar
 output formatını zorlar (ReAct / JSON)
 🔁 2. REACT LOOP BAŞLIYOR
-🧠 TUR 1 — LLM karar üretimi
-INPUT:
+### 🧠 TUR 1 — LLM karar üretimi
+**INPUT:**
 user question
 tool list
 system prompt
-💭 LLM output:
+**💭 LLM output:**
 Thought: Kullanıcı hava durumunu öğrenmek istiyor. get_weather tool'u kullanılmalı.
-❓ SORU 1:
+
+#### ❓ SORU 1:
 “LLM bunu gerçekten anlıyor mu?”
 
 ❌ Hayır.
@@ -1496,14 +1572,15 @@ Thought: Kullanıcı hava durumunu öğrenmek istiyor. get_weather tool'u kullan
 prompt pattern matching
 tool description similarity
 probability selection
-⚡ ACTION (tool call)
+### ⚡ ACTION (tool call)
 {
   "name": "get_weather",
   "arguments": {
     "city": "İstanbul"
   }
 }
-❓ SORU 2:
+
+#### ❓ SORU 2:
 “LLM API çağrısı mı yapıyor?”
 
 ❌ Hayır.
@@ -1514,16 +1591,17 @@ API çağrısını yapan:
 
 Orchestrator (runtime)
 
-⚙️ EXECUTION LAYER
+### ### ⚙️ EXECUTION LAYER
 result = get_weather("İstanbul")
-🌐 TOOL RESPONSE:
+**🌐 TOOL RESPONSE:**
 {
   "temp": 14,
   "condition": "rain"
 }
-👁 OBSERVATION (LLM’e geri giriş)
+### 👁 OBSERVATION (LLM’e geri giriş)
 Observation: {"temp": 14, "condition": "rain"}
-❓ SORU 3:
+
+#### ❓ SORU 3:
 “Observation neden LLM’e geri veriliyor?”
 
 ✔ Çünkü LLM:
@@ -1534,10 +1612,11 @@ her tur yeniden hesap yapar
 
 👉 observation = state injection
 
-🧠 TUR 2 — karar güncelleme
-💭 LLM:
+### 🧠 TUR 2 — karar güncelleme
+**💭 LLM:**
 Thought: Yağmur var. Kapalı mekan önerilmeli.
-❓ SORU 4:
+
+#### ❓ SORU 4:
 “Bunu nereden çıkardı?”
 
 ✔ 3 kaynak:
@@ -1545,24 +1624,25 @@ Thought: Yağmur var. Kapalı mekan önerilmeli.
 observation: rain
 system prompt rule
 training pattern (rain → indoor)
-⚡ ACTION 2
+### ⚡ ACTION 2
 {
   "name": "suggest_places",
   "arguments": {
     "type": "indoor"
   }
 }
-⚙️ EXECUTION
+### ⚙️ EXECUTION
 result = ["AVM", "Sinema", "Müze", "Kafe"]
-👁 OBSERVATION 2
+### 👁 OBSERVATION 2
 ["AVM", "Sinema", "Müze", "Kafe"]
-🧠 TUR 3 — final decision
-💭 LLM:
+### 🧠 TUR 3 — final decision
+**💭 LLM:**
 Thought: Yeterli bilgi var. Final answer üretilebilir.
-🎯 FINAL OUTPUT:
+**🎯 FINAL OUTPUT:**
 İstanbul’da hava 14°C ve yağmurlu.
 Bu yüzden kapalı mekanlar önerilir: AVM, sinema, müze, kafe.
-❓ SORU 5:
+
+#### ❓ SORU 5:
 “LLM nasıl ‘yeterli bilgi’ olduğunu biliyor?”
 
 ✔ Bilmez.
@@ -1575,12 +1655,13 @@ Sistem prompt der ki:
 
 LLM değil
 prompt + runtime logic
-🔁 3. KRİTİK MEKANİZMA (EN ÖNEMLİ KISIM)
+### 🔁 3. KRİTİK MEKANİZMA (EN ÖNEMLİ KISIM)
 Agent aslında 3 şeyi sürekli yapar:
 1. Predict next action (LLM)
 2. Execute action (runtime)
 3. Feed result back (observation)
-❓ SORU 6:
+
+#### ❓ SORU 6:
 “LLM nasıl doğru tool’u seçiyor?”
 
 ✔ Şu input’a bakar:
@@ -1594,7 +1675,8 @@ training distribution
 classification problem değil
 probability ranking problem
 
-❓ SORU 7:
+
+#### ❓ SORU 7:
 “LLM neden tek seferde çözmüyor?”
 
 ✔ Çünkü:
@@ -1605,12 +1687,13 @@ multi-step reasoning riskli
 
 👉 bu yüzden ReAct loop var
 
-🔥 4. REACT’İN GERÇEK ROLÜ
+### 🔥 4. REACT’İN GERÇEK ROLÜ
 
 ReAct şunu standardize eder:
 
 Thought → Action → Observation → repeat
-❓ SORU 8:
+
+#### ❓ SORU 8:
 “ReAct LLM’e ne öğretiyor?”
 
 ✔ Şunu:
@@ -1619,7 +1702,7 @@ düşünmeyi
 aksiyon almayı
 sonucu okumayı
 tekrar düşünmeyi
-⚙️ 5. ORCHESTRATOR (EN KRİTİK KATMAN)
+### ⚙️ 5. ORCHESTRATOR (EN KRİTİK KATMAN)
 
 LLM sadece şunu üretir:
 
@@ -1643,7 +1726,8 @@ while not done:
 
     if "final_answer":
         break
-❓ SORU 9:
+
+#### ❓ SORU 9:
 “LLM ne zaman duracağını nasıl biliyor?”
 
 ✔ Bilmez.
@@ -1652,7 +1736,7 @@ Durma kararı:
 
 orchestrator + prompt rule
 
-🧠 6. ÖZET MODEL
+### 🧠 6. ÖZET MODEL
 Kullanıcı
    ↓
 LLM (plan üretir)
@@ -1673,7 +1757,8 @@ Final Answer
 ❗ Tool = gerçek dünya
 ❗ Orchestrator = kontrol sistemi
 ❗ Observation = state
-❓ SON SORU (EN ÖNEMLİ)
+
+#### ❓ SON SORU (EN ÖNEMLİ)
 “Peki bu sistemde ‘zeka’ nerede?”
 
 ✔ Tek bir yerde değil:
@@ -1685,20 +1770,3 @@ loop → problem çözme kapasitesi
 🚀 TEK CÜMLE MASTER ANLAM
 
 Agent sistemi, LLM’in tek adımda cevap üretmesi yerine, tool’lar aracılığıyla gerçek dünyadan veri alıp observation ile sürekli state güncelleyerek çok adımlı problem çözmesini sağlayan bir orchestration mimarisidir.
----
-
-## 🎨 Görsel Kaynaklar (Eden Marco Kursu Video 20-41 Arası)
-
-Eğitim sürecinde referans alınan kavramların görselleştirilmiş halleri:
-
-![Görsel 1](img/Ekran%20Resmi%202026-04-14%2012.23.44.png)
-![Görsel 2](img/Ekran%20Resmi%202026-04-14%2012.23.56.png)
-![Görsel 3](img/Ekran%20Resmi%202026-04-14%2012.24.55.png)
-![Görsel 4](img/Ekran%20Resmi%202026-04-14%2012.25.02.png)
-![Görsel 5](img/Ekran%20Resmi%202026-04-14%2012.27.31.png)
-![Görsel 6](img/Ekran%20Resmi%202026-04-14%2013.22.00.png)
-![Görsel 7](img/Ekran%20Resmi%202026-04-14%2013.22.03.png)
-![Görsel 8](img/Ekran%20Resmi%202026-04-14%2013.29.41.png)
-![Görsel 9](img/Ekran%20Resmi%202026-04-14%2013.30.45.png)
-![Görsel 10](img/Ekran%20Resmi%202026-04-14%2014.05.24.png)
-![Görsel 11](img/Ekran%20Resmi%202026-04-14%2014.12.37.png)
